@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Multi-Agent Demo</h2>
+    <input id="task" placeholder="输入任务"/>
+    <button onclick="run()">运行</button>
+    <pre id="output"></pre>
+
+    <script>
+        async function run(){
+            const task = document.getElementById("task").value;
+            const res = await fetch("http://127.0.0.1:8000/run", {
+                method:"POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({task})
+            });
+            const data = await res.json();
+            document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
